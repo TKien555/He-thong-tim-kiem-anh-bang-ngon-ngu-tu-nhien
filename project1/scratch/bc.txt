@@ -1,0 +1,237 @@
+0|Normal|TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI
+1|Normal|
+2|Normal|
+3|Normal|
+4|Normal|BÁO CÁO HỌC PHẦN
+5|Normal|CHUYÊN ĐỀ CÔNG NGHỆ THÔNG TIN
+6|Normal|NĂM HỌC 2025-2026
+7|Normal|Tên đề tài : 
+8|Normal|HỆ THỐNG TÌM KIẾM ẢNH BẰNG NGÔN NGỮ TỰ NHIÊN
+9|Normal|
+10|Normal|Giảng viên hướng dẫn : TS. Bùi Ngọc Dũng
+11|Normal|Lớp: KS CNTTVA K63
+12|Normal|Sinh viên thực hiện :
+13|Normal|		Lê Trung Kiên		- 222631112
+14|Normal|
+15|Normal|TRƯỜNG ĐẠI HỌC GIAO THÔNG VẬN TẢI
+16|Normal|
+17|Normal|
+18|Normal|
+19|Normal|BÁO CÁO HỌC PHẦN
+20|Normal|CHUYÊN ĐỀ CÔNG NGHỆ THÔNG TIN
+21|Normal|NĂM HỌC 2025-2026
+22|Normal|Tên đề tài : 
+23|Normal|HỆ THỐNG TÌM KIẾM ẢNH BẰNG NGÔN NGỮ TỰ NHIÊN
+24|Normal|
+25|Normal|Giảng viên hướng dẫn : TS. Bùi Ngọc Dũng
+26|Normal|Lớp: KS CNTTVA K63
+27|Normal|Sinh viên thực hiện :
+28|Normal|		Lê Trung Kiên		- 222631112
+29|Normal|
+30|Normal|MỤC LỤC
+31|Normal|
+32|Normal|DANH MỤC HÌNH ẢNH
+33|table of figures|Hình 3-1: Ảnh đích và kết quả đứng đầu của một truy vấn mẫu. Nguồn ảnh MS COCO 2017 val.	12
+34|Normal| DANH MỤC BẢNG
+35|table of figures|Bảng 2-1: Hai pha xử lý trong hệ thống	6
+36|table of figures|Bảng 2-2: Các tab của giao diện Gradio	7
+37|table of figures|Bảng 3-1: Phân bố nhãn chủ đạo	8
+38|table of figures|Bảng 3-2: Dung lượng tệp embedding và chỉ mục	9
+39|table of figures|Bảng 3-3: So sánh các cấu hình xếp hạng	10
+40|table of figures|Bảng 3-4: Truy xuất CLIP-only với năm mẫu prompt	11
+41|table of figures|Bảng 3-5: Hạng ảnh gốc theo truy vấn (CLIP 0,35 và BLIP 0,65 ở cột Kết hợp)	12
+42|Normal|
+43|Normal|DANH MỤC TỪ VIẾT TẮT
+44|Normal|
+45|Heading 1|LỜI MỞ ĐẦU
+46|Normal|Trong bối cảnh công nghệ thông tin phát triển mạnh mẽ, các hệ thống trí tuệ nhân tạo (AI) được ứng dụng rộng rãi trong thị giác máy tính và xử lý ngôn ngữ tự nhiên. Cùng với sự gia tăng nhanh chóng của dữ liệu hình ảnh, nhu cầu tìm ảnh bằng chính câu mô tả mà con người sử dụng hằng ngày ngày càng trở nên cấp thiết.
+47|Normal|Các phương pháp tìm kiếm dựa trên từ khóa hoặc nhãn đối tượng thường bỏ sót thông tin về hành động, thuộc tính và quan hệ trong ảnh. Ví dụ, truy vấn “một con mèo ngồi trên laptop” yêu cầu hệ thống nhận biết hai đối tượng và quan hệ giữa chúng, điều mà một nhãn đơn lẻ không thể biểu diễn.
+48|Normal|Đề tài “Tìm kiếm ảnh bằng ngôn ngữ tự nhiên trên MS COCO” xây dựng hệ thống truy xuất ảnh từ kho COCO 2017 val bằng câu mô tả tiếng Anh hoặc tiếng Việt. Hệ thống trả về danh sách ảnh có thứ hạng kèm điểm số để người dùng kiểm tra mức độ phù hợp của từng kết quả.
+49|Normal|Lý do lựa chọn đề tài:
+50|List Paragraph|Tính thực tiễn: Tìm ảnh theo ngữ nghĩa của câu mô tả thay vì phụ thuộc vào nhãn hoặc từ khóa được gán sẵn.
+51|List Paragraph|Kiến trúc hai giai đoạn: Kết hợp CLIP và FAISS để lấy nhanh danh sách ứng viên, sau đó dùng BLIP-ITM chấm lại từng cặp ảnh–câu. Đây là mô hình điển hình của bài toán truy xuất rồi xếp hạng lại (retrieve-then-rerank).
+52|List Paragraph|Dữ liệu chuẩn: MS COCO cung cấp ảnh, caption và chú thích đối tượng, thuận lợi cho việc xây dựng và đánh giá hệ thống.
+53|List Paragraph|Khả năng tái tạo: Hệ thống dùng các mô hình đã huấn luyện sẵn và bộ nhớ đệm cục bộ, có thể chạy lại trên máy cá nhân.
+54|Normal|Ý nghĩa của đề tài:
+55|List Paragraph|Về mặt công nghệ: Minh họa cách kết hợp học biểu diễn đa phương thức, tìm kiếm vector và mô hình xếp hạng lại trong một hệ thống hoàn chỉnh.
+56|List Paragraph|Về mặt giáo dục: Giúp người học làm quen với CLIP, FAISS, BLIP-ITM và các chỉ số đánh giá truy xuất như R@K, P@5 và MRR.
+57|List Paragraph|Về mặt thực tiễn: Là nền tảng để xây dựng công cụ tra cứu kho ảnh bằng ngôn ngữ tự nhiên, hỗ trợ cả tiếng Việt.
+58|Normal|Phạm vi triển khai của đề tài:
+59|List Paragraph|Mã hóa 5.000 ảnh COCO 2017 val bằng CLIP ViT-B/32 và xây dựng chỉ mục FAISS.
+60|List Paragraph|Dùng BLIP-ITM để chấm lại các cặp ảnh–văn bản trong danh sách ứng viên.
+61|List Paragraph|Xây dựng giao diện Gradio hỗ trợ truy vấn bằng văn bản, bằng ảnh, kết hợp ảnh với văn bản và đối chiếu kết quả tiếng Anh với tiếng Việt.
+62|List Paragraph|Sử dụng mô hình đã huấn luyện sẵn, không huấn luyện lại; đánh giá thăm dò trên mẫu nhỏ 10 caption.
+63|List Paragraph|Không đi sâu vào việc tinh chỉnh mô hình hay đánh giá chất lượng dịch tự động.
+64|Normal|Tóm tắt kết quả: Với Top-20 ứng viên, CLIP-only đạt R@1 = 0,20 và R@5 = 0,30; bốn cấu hình có BLIP cùng đạt R@1 = 0,30 và R@5 = 0,30. Trong 10 lượt, chỉ 4 ảnh đích xuất hiện trong Top-20 ở cấu hình mặc định của pha lấy ứng viên. Hai tệp embedding và chỉ mục chiếm tổng cộng 18,88 MiB trên đĩa. Kích thước mẫu nhỏ giới hạn khả năng khái quát các kết quả xếp hạng.
+65|Heading 1|CƠ SỞ LÝ THUYẾT
+66|Heading 2|Trí tuệ nhân tạo và truy xuất ảnh đa phương thức
+67|Normal|Trí tuệ nhân tạo (AI) là lĩnh vực nghiên cứu các hệ thống có khả năng thực hiện những nhiệm vụ đòi hỏi trí thông minh của con người. AI bao gồm nhiều nhánh như Học máy (Machine Learning), Xử lý ngôn ngữ tự nhiên (NLP) và Thị giác máy tính (Computer Vision). Bài toán tìm ảnh bằng ngôn ngữ tự nhiên nằm ở giao điểm của hai nhánh sau, thường được gọi là học đa phương thức (multimodal).
+68|Normal|Truy xuất ảnh ánh xạ một truy vấn thành danh sách ảnh có thứ tự ưu tiên. Có hai hướng tiếp cận chính:
+69|Strong1|Dựa trên từ khóa hoặc nhãn: So khớp truy vấn với nhãn đối tượng đã gán, dễ triển khai nhưng bỏ sót hành động, thuộc tính và quan hệ.
+70|Strong1|Dựa trên biểu diễn vector: Đưa ảnh và văn bản về cùng một không gian vector rồi so sánh độ tương tự, cho phép tìm theo ngữ nghĩa của cả câu.
+71|Heading 2|Mô hình CLIP
+72|Normal|CLIP (Contrastive Language–Image Pre-training) học một không gian vector dùng chung cho ảnh và văn bản thông qua mục tiêu đối sánh tương phản. Mô hình gồm bộ mã hóa ảnh và bộ mã hóa văn bản; các cặp ảnh–câu mô tả đúng được kéo lại gần nhau, các cặp không khớp bị đẩy xa nhau [1].
+73|Normal|Dự án sử dụng CLIP ViT-B/32 cho ảnh và tiếng Anh, cùng bộ mã hóa văn bản đa ngôn ngữ tương thích cho tiếng Việt. Mỗi ảnh được biểu diễn bằng một vector 512 chiều.
+74|Normal|Ưu điểm:
+75|Strong1|Vector ảnh và vector văn bản có thể so sánh trực tiếp với nhau.
+76|Strong1|Ảnh chỉ cần mã hóa một lần ở pha ngoại tuyến, truy vấn chỉ cần mã hóa câu văn bản.
+77|Normal|Hạn chế:
+78|Strong1|Mỗi ảnh chỉ có một vector tổng quát nên các chi tiết như quan hệ không gian hoặc phủ định có thể bị biểu diễn chưa đủ rõ.
+79|Heading 2|Chuẩn hóa L2 và độ tương tự cosine
+80|Normal|Với vector v khác không, dự án chuẩn hóa L2 theo công thức:
+81|Normal|v̂ = v / ‖v‖₂
+82|Normal|Khi hai vector đều được chuẩn hóa L2, tích vô hướng q̂ · v̂ bằng độ tương tự cosine. Nhờ đó, việc so sánh ảnh và văn bản quy về phép nhân vô hướng, thuận tiện cho tìm kiếm bằng FAISS.
+83|Heading 2|FAISS – Thư viện tìm kiếm tương đồng vector
+84|Normal|FAISS (Facebook AI Similarity Search) là thư viện tối ưu cho tìm kiếm vector với tốc độ cao [2]. Dự án dùng IndexFlatIP, loại chỉ mục duyệt toàn bộ các vector và trả về những phần tử có tích vô hướng cao nhất. Đây là tìm kiếm chính xác trên không gian vector đã xây dựng.
+85|Strong1|Lưu trữ các vector embedding của toàn bộ ảnh trong kho.
+86|Strong1|Trả về Top-K vector gần nhất với vector truy vấn.
+87|Strong1|Chi phí mỗi truy vấn tăng theo số ảnh và số chiều vector.
+88|Heading 2|BLIP-ITM
+89|Normal|BLIP-ITM (Image–Text Matching) xem ảnh và câu như một cặp, sau đó đưa ra logits cho hai lớp “khớp” và “không khớp”. Dự án dùng softmax để lấy điểm của lớp khớp [3].
+90|Normal|Khác với CLIP, mô hình phải đọc lại từng ảnh ứng viên cùng với câu truy vấn nên cho đánh giá chi tiết hơn nhưng tốn chi phí tính toán hơn. Vì vậy bước này chỉ xử lý Top-N ảnh do FAISS trả về.
+91|Heading 2|Điểm kết hợp CLIP và BLIP
+92|Normal|Trong mỗi danh sách ứng viên, điểm CLIP được đưa về thang min–max. Nếu mọi điểm CLIP bằng nhau, thành phần chuẩn hóa bằng 0. Điểm cuối cùng được tính theo công thức:
+93|Normal|S = w × CLIPₙₒᵣₘ + (1 − w) × BLIPᵢₜₘ
+94|Normal|Điểm BLIP đưa trực tiếp vào công thức sau softmax. Điểm cuối chỉ dùng để sắp thứ hạng trong danh sách đang xét. Báo cáo khảo sát năm cấu hình trọng số: CLIP-only (1,00/0,00), CLIP-heavy (0,70/0,30), Balanced (0,50/0,50), BLIP-heavy (0,35/0,65) và BLIP-only (0,00/1,00).
+95|Heading 2|Tìm kiếm đa ngôn ngữ
+96|Normal|Bộ mã hóa văn bản đa ngôn ngữ xử lý câu tiếng Việt để lấy ứng viên. Khi cần BLIP, hệ thống ưu tiên câu tiếng Anh nhập tay hoặc dùng mô hình EnViT5 để sinh bản dịch [5]. Sai lệch ở tên đối tượng, phủ định và quan hệ không gian trong bản dịch có thể làm đổi thứ hạng ở giai đoạn thứ hai.
+97|Heading 2|Chỉ số đánh giá
+98|Strong1|R@K (Hit@K): Tỷ lệ truy vấn có ít nhất một đáp án trong Top-K. Với bộ có một ảnh đích, R@K trùng với recall của phép truy xuất ảnh gốc.
+99|Strong1|P@5: Tỷ lệ ảnh cùng nhãn chủ đạo với đáp án trong Top-5.
+100|Strong1|MRR: Trung bình nghịch đảo hạng của ảnh đích đầu tiên trong Top-N; nhận giá trị 0 khi thiếu ảnh đích.
+101|Heading 2|Quy trình tổng thể
+102|Normal|Kết hợp các thành phần trên, quy trình tìm kiếm của hệ thống như sau:
+103|Normal|→ Truy vấn → mã hóa bằng CLIP → FAISS Top-N → BLIP-ITM chấm lại → tính điểm kết hợp → Top-K ảnh và điểm.
+104|Heading 1|THIẾT KẾ HỆ THỐNG TÌM KIẾM ẢNH
+105|Heading 2|Giới thiệu và mục tiêu
+106|Normal|Hệ thống cho phép người dùng nhập câu mô tả bằng tiếng Anh hoặc tiếng Việt và nhận về danh sách ảnh phù hợp nhất từ kho COCO 2017 val. Mục tiêu chính gồm:
+107|Strong1|Truy xuất ảnh theo ngữ nghĩa của câu mô tả, trả về danh sách có thứ hạng và điểm.
+108|Strong1|Kết hợp tìm kiếm vector nhanh (CLIP, FAISS) với xếp hạng lại chính xác hơn (BLIP-ITM).
+109|Strong1|Hỗ trợ nhiều kiểu truy vấn: văn bản, ảnh, kết hợp ảnh với văn bản và đối chiếu EN/VI.
+110|Strong1|Cung cấp quy trình đánh giá để so sánh các cấu hình trọng số và mẫu prompt.
+111|Heading 2|Kiến trúc tổng quan
+112|Normal|Hệ thống chia thành hai pha xử lý như Bảng 2-1: pha ngoại tuyến tạo embedding, metadata và chỉ mục; pha trực tuyến xử lý từng truy vấn.
+113|List Paragraph|Bảng -: Hai pha xử lý trong hệ thống
+114|Normal|
+115|Heading 2|Thành phần mã nguồn
+116|Normal|Mã nguồn trong thư mục project1 gồm các thành phần sau [6]:
+117|Strong1|config.py: Cấu hình chung của dự án.
+118|Strong1|data.py: Tạo metadata từ ảnh và chú thích COCO.
+119|Strong1|indexing.py: Mã hóa ảnh bằng CLIP và tạo chỉ mục FAISS.
+120|Strong1|search.py và translation.py: Thực hiện truy vấn, xếp hạng lại và dịch câu tiếng Việt.
+121|Strong1|app.py: Giao diện Gradio.
+122|Strong1|evaluate.py: Tạo các bảng đánh giá và biểu đồ.
+123|Heading 2|Luồng xử lý truy vấn
+124|Normal|Mặc định hệ thống lấy N = 20 ứng viên rồi trả K = 5 ảnh. Một số cơ chế hỗ trợ:
+125|Strong1|Cache truy vấn: Phân biệt câu sau khi áp dụng mẫu prompt, ngôn ngữ và tên mẫu.
+126|Strong1|Cache BLIP: Lưu điểm theo cặp câu và ảnh để tránh tính lại.
+127|Strong1|Dự phòng: Nếu truy vấn tiếng Việt thiếu bản tiếng Anh và dịch không khả dụng, hệ thống dùng điểm CLIP để trả kết quả.
+128|Heading 2|Giao diện người dùng
+129|Normal|Giao diện Gradio gồm bốn tab như Bảng 2-2.
+130|List Paragraph|Bảng -: Các tab của giao diện Gradio
+131|Normal|
+132|Heading 2|Giới hạn của danh sách ứng viên
+133|Normal|BLIP chỉ thay đổi thứ tự trong Top-N. Nếu ảnh phù hợp nằm ngoài danh sách này, bước xếp hạng lại không thể đưa ảnh đó vào Top-K. Tăng N mở rộng phạm vi chấm lại, đồng thời làm tăng số cặp ảnh–câu cần xử lý.
+134|Heading 1|TRIỂN KHAI VÀ THỰC NGHIỆM
+135|Heading 2|Môi trường thực thi
+136|Strong1|Nền tảng: Máy cá nhân, suy luận trên CPU với 4 luồng PyTorch và 1 luồng FAISS.
+137|Strong1|Mô hình: CLIP ViT-B/32, bộ mã hóa văn bản đa ngôn ngữ, BLIP-ITM và EnViT5, đều là mô hình đã huấn luyện sẵn và lưu trong bộ nhớ đệm cục bộ.
+138|Strong1|Giao diện: Gradio chạy tại địa chỉ 127.0.0.1:7860.
+139|Normal|Các bước chạy dự án:
+140|Strong1|Đặt ảnh tại data/val2017 và chú thích tại data/annotations.
+141|Strong1|Cài thư viện theo README.md.
+142|Strong1|Chạy python data.py để tạo metadata, sau đó python indexing.py để tạo chỉ mục.
+143|Strong1|Chạy python app.py rồi truy cập giao diện trên trình duyệt.
+144|Strong1|Chạy python evaluate.py để tạo các bảng đánh giá và biểu đồ.
+145|Normal|Lưu ý: các phép thử có BLIP hay dịch tự động cần trọng số mô hình tương ứng trên máy.
+146|Heading 2|Mô tả dữ liệu
+147|Normal|MS COCO thu thập ảnh vật thể trong ngữ cảnh thường ngày và cung cấp chú thích ở cấp đối tượng [4]. Dự án dùng ảnh COCO 2017 val với tổng cộng 5.000 ảnh, ghép caption theo image_id, rồi cộng diện tích annotation của từng lớp quan tâm trên mỗi ảnh.
+148|Normal|Quy tắc gán nhãn: lớp có tổng diện tích lớn nhất trở thành nhãn chủ đạo. Ảnh nằm ngoài mười lớp quan tâm được gán other và vẫn có mặt trong chỉ mục.
+149|List Paragraph|Bảng -: Phân bố nhãn chủ đạo
+150|Normal|
+151|Normal|Có 1.386 ảnh thuộc mười nhãn chủ đề và 3.614 ảnh thuộc nhóm other. Ảnh có nhiều đối tượng chỉ mang một nhãn chủ đạo, do đó kết quả đúng theo nội dung đôi lúc bị tính sai ở các chỉ số dựa trên nhãn.
+152|Heading 2|Chuẩn bị dữ liệu và lập chỉ mục
+153|Normal|Quy trình lập chỉ mục ngoại tuyến gồm các bước:
+154|Strong1|data.py tạo metadata.csv gồm vector_id, image_id, tên tệp, nhãn, caption và đường dẫn ảnh.
+155|Strong1|indexing.py đọc ảnh dưới dạng RGB, suy luận theo lô 32 và lưu vector float32 đã chuẩn hóa.
+156|Strong1|Hệ thống kiểm tra định danh mô hình và danh sách đường dẫn trước khi tái sử dụng embedding.
+157|Strong1|Thứ tự các dòng metadata tương ứng với thứ tự vector trong chỉ mục.
+158|List Paragraph|Bảng -: Dung lượng tệp embedding và chỉ mục
+159|Normal|
+160|Heading 2|Thiết kế đánh giá
+161|Normal|evaluate.py xây dựng ba bộ truy vấn:
+162|Strong1|Bộ A: Tối đa 300 caption, lấy ảnh gốc làm đáp án.
+163|Strong1|Bộ B: 30 truy vấn chủ đề, lấy nhãn làm đáp án.
+164|Strong1|Bộ C: 20 câu tự viết với hai phiên bản EN/VI; dùng câu tiếng Anh biên soạn sẵn để BLIP chấm.
+165|Normal|Mã còn khảo sát N ∈ {10, 20, 50} và năm mẫu prompt: plain, a_photo_of, high_quality, detailed, realistic. Các phép thử N và prompt giữ cấu hình BLIP-heavy cố định. Các chỉ số đo gồm R@K, P@5 và MRR như mục 1.8.
+166|Heading 2|Kết quả thực nghiệm
+167|Heading 3|Thiết lập phép đo thăm dò
+168|Normal|Mỗi nhãn chọn ảnh đầu tiên trong metadata có caption, dùng caption đầu tiên làm truy vấn, tạo thành mẫu 10 caption tiếng Anh. CLIP nhận mẫu a_photo_of, BLIP nhận caption gốc. Mọi cấu hình dùng chung Top-20 và điểm suy luận trên từng cặp. Cache truy vấn và BLIP được tắt khi đo.
+169|Heading 3|So sánh các cấu hình xếp hạng
+170|List Paragraph|Bảng -: So sánh các cấu hình xếp hạng
+171|Normal|
+172|Normal|Nhận xét:
+173|Strong1|Trong mẫu này, 4/10 ảnh đích xuất hiện trong Top-20. BLIP-only dùng BLIP để chấm điểm trên danh sách do CLIP tạo. Trong phép đo CLIP-only trên 300 caption, tỷ lệ ảnh đích lọt danh sách ứng viên tăng từ 80,0% (240/300) với a_photo_of và N = 20 lên 90,7% (272/300) với ensemble và N = 50.
+174|Strong1|Cả bốn cấu hình có BLIP đều đạt R@1 = 0,30, cao hơn CLIP-only (0,20), trong khi R@5 giữ nguyên 0,30. Khi so sánh trên cùng 10 caption và giữ trọng số CLIP/BLIP 0,35/0,65, cấu hình ensemble với N = 50 đạt R@1 = 0,40, R@5 = 0,60 và MRR = 0,4905. Cấu hình a_photo_of với N = 20 đạt lần lượt 0,30, 0,30 và 0,3083. Số ảnh đích lọt danh sách ứng viên tăng từ 4/10 lên 7/10.
+175|Strong1|P@5 và R@5 đo hai tiêu chí khác nhau, nên việc tăng số ảnh cùng nhãn trong Top-5 có thể đi kèm việc đẩy ảnh gốc xuống hạng thấp. Trên 10 truy vấn chủ đề, P@5 = 1,00 ở cả hai cấu hình khi chấm theo chú thích đối tượng COCO. * P@5 của Ensemble chấm theo chú thích COCO trên 10 truy vấn chủ đề. Năm dòng thăm dò Top-20 chấm P@5 theo nhãn chủ đạo trên 10 caption.
+176|Heading 3|Thời gian xử lý
+177|Normal|Thời gian lấy ứng viên trung bình là 36,6 ms/truy vấn trên 10 lượt, gồm mã hóa văn bản và FAISS sau khi nạp CLIP. Chấm BLIP cho 20 ảnh trung bình 16742,4 ms trên 9 lượt sau lượt đầu nạp mô hình. Phép đo chạy trên CPU với 4 luồng PyTorch và 1 luồng FAISS. Thời gian chấm ảnh gồm đọc và tiền xử lý ảnh, chạy BLIP và lấy xác suất. Phép đo theo từng công đoạn chưa tính thời gian giao diện. Khi chạy đối chiếu, 9 lượt sau lượt nạp mô hình mất trung bình 25,0 ms để lấy ứng viên và 17489,4 ms để chấm BLIP, với cùng số luồng và tắt cache truy vấn, cache điểm.
+178|Normal|Khi nạp riêng faiss.index bằng faiss.read_index trong một tiến trình Python trên Windows, bộ nhớ vật lý của tiến trình (RSS) tăng 9,89 MiB. Riêng 5.000 vector 512 chiều kiểu float32 chiếm 9,77 MiB. Phép đo thực hiện trước khi nạp embedding ngoài FAISS hoặc các mô hình.
+179|Heading 3|Ảnh hưởng của cách viết prompt
+180|Normal|Chạy thêm năm mẫu prompt trên cùng 10 caption và chỉ mục, giữ N = 20 và tắt BLIP để đo ảnh hưởng của mẫu lên pha lấy ứng viên. Cột Top-20 là số lượt có ảnh đích trong danh sách ứng viên.
+181|List Paragraph|Bảng -: Truy xuất CLIP-only với năm mẫu prompt
+182|Normal|
+183|Normal|Mẫu detailed và realistic đạt R@1 cao nhất trong mẫu này (0,30). Mẫu plain đưa thêm một ảnh đích vào Top-20 so với mẫu mặc định, còn detailed giữ nguyên tổng số. Riêng caption về đoàn tàu, ảnh đích xuất hiện ở hạng 20 với plain và vắng mặt trong Top-20 khi thêm a photo of. Ảnh máy bay ở hạng 15 với detailed và vắng mặt khi thêm high_quality hoặc realistic. Việc đổi mẫu có thể tác động đến tập ứng viên ngay cả khi R@5 tổng hợp giữ nguyên.
+184|Heading 2|Phân tích truy vấn cụ thể
+185|Normal|Bảng 3-5 đối chiếu CLIP-only với cấu hình kết hợp (CLIP 0,35 và BLIP 0,65). Một truy vấn thành công khi ảnh đích vào Top-5. Cả hai cấu hình có 3 lượt thành công và 7 lượt thất bại. Sáu ảnh đích nằm ngoài Top-20 (dấu “—”), còn ảnh máy bay nằm trong Top-20 nhưng vẫn ngoài Top-5 sau khi xếp hạng lại.
+186|Normal|
+187|Normal|
+188|List Paragraph|Bảng -: Hạng ảnh gốc theo truy vấn (CLIP 0,35 và BLIP 0,65 ở cột Kết hợp)
+189|Normal|
+190|Normal|Caption của ảnh mang nhãn bus mô tả ô tô đỗ trước tòa nhà. Caption của ảnh mang nhãn bed mô tả cửa sổ trong phòng. Hai trường hợp này cho thấy nhãn chủ đạo và nội dung caption có thể nhấn vào các phần khác nhau của ảnh.
+191|Normal|Với truy vấn “A large jetliner sitting on top of an airport runway.” (ảnh đích 348881), hạng lần lượt là 17 và 12. Ảnh đứng đầu ở hai cấu hình có ID 500049 và 500049.
+192|Normal|Với truy vấn “A dog and cat lying together on an orange couch.” (ảnh đích 219578), hạng lần lượt là 2 và 1. Ảnh đứng đầu ở hai cấu hình có ID 241326 và 219578.
+193|Normal|
+194|List Paragraph|Hình -: Ảnh đích và kết quả đứng đầu của một truy vấn mẫu. Nguồn ảnh MS COCO 2017 val.
+195|Normal|Truy vấn kiểm tra bổ sung lấy caption đầu tiên của ảnh thứ hai theo thứ tự metadata cho mỗi nhãn dog, cat, bus và pizza. Phép thử giữ mẫu a_photo_of và N = 20. Bốn lượt này nằm ngoài mẫu tính điểm ở Bảng 3-3 và Bảng 3-4.
+196|Normal|“A woman standing next to a brown and white dog” (ảnh đích 185250, nhãn dog). Hạng ảnh đích là 5 / 4, kết quả Top-5 là đạt / đạt, ID ảnh đứng đầu là 512836 / 512836 theo thứ tự CLIP-only / kết hợp.
+197|Normal|“A cat laying on clothes that are in a suitcase” (ảnh đích 443303, nhãn cat). Hạng ảnh đích là 1 / 1, kết quả Top-5 là đạt / đạt, ID ảnh đứng đầu là 443303 / 443303 theo thứ tự CLIP-only / kết hợp.
+198|Normal|“A political candidate advertisement on the side of a coach bus” (ảnh đích 143931, nhãn bus). Hạng ảnh đích là 1 / 1, kết quả Top-5 là đạt / đạt, ID ảnh đứng đầu là 143931 / 143931 theo thứ tự CLIP-only / kết hợp.
+199|Normal|“A young girl eating a slice of pizza” (ảnh đích 473237, nhãn pizza). Hạng ảnh đích là 1 / 1, kết quả Top-5 là đạt / đạt, ID ảnh đứng đầu là 473237 / 473237 theo thứ tự CLIP-only / kết hợp.
+200|Heading 2|Phạm vi diễn giải kết quả
+201|Strong1|Các caption gốc vốn là câu hoàn chỉnh, nên ghép mẫu có thể tạo cụm như “a photo of two cats sitting on top of a pair of shoes”. Mẫu ngắn hoặc câu truy vấn tự nhiên có thể phản ứng khác.
+202|Strong1|Với bộ C, đánh giá dựa trên nhãn chỉ kiểm tra chủ đề và chưa xác minh chi tiết.
+203|Strong1|So sánh EN/VI với bản tiếng Anh viết sẵn cho BLIP chưa đo được chất lượng dịch tự động của EnViT5.
+204|Heading 1|KẾT LUẬN
+205|Heading 2|Đánh giá
+206|Normal|Qua quá trình xây dựng và thử nghiệm hệ thống tìm kiếm ảnh bằng ngôn ngữ tự nhiên trên MS COCO, nhóm rút ra các đánh giá sau:
+207|Normal|Ưu điểm:
+208|Strong1|Triển khai được quy trình lập chỉ mục 5.000 ảnh và truy xuất đa phương thức hoàn chỉnh, từ metadata, embedding, chỉ mục FAISS đến giao diện Gradio.
+209|Strong1|Pha lấy ứng viên rất nhanh (trung bình 36,6 ms/truy vấn), chỉ mục gọn nhẹ (18,88 MiB cho 5.000 ảnh).
+210|Strong1|Trọng số CLIP/BLIP làm thay đổi thứ tự ảnh ứng viên: bốn cấu hình có BLIP đạt R@1 = 0,30, cao hơn CLIP-only (0,20) trong phép thử caption.
+211|Strong1|Hỗ trợ nhiều kiểu truy vấn (văn bản, ảnh, kết hợp, EN/VI) và có mã đánh giá để tái tạo kết quả.
+212|Normal|Hạn chế:
+213|Strong1|Chấm BLIP chậm: trung bình 16742,4 ms cho 20 ảnh trên CPU.
+214|Strong1|Chỉ 4/10 ảnh đích xuất hiện trong Top-20 ở cấu hình mặc định; BLIP không thể cứu ảnh nằm ngoài danh sách ứng viên.
+215|Strong1|Mẫu 10 truy vấn dùng để kiểm tra hành vi xếp hạng, chưa đủ để lựa chọn trọng số cho toàn hệ thống. Phép thử prompt dùng cùng mẫu này.
+216|Strong1|Các phép so sánh N và EN/VI trên toàn bộ tập đánh giá chưa có số liệu trong báo cáo.
+217|Strong1|Nhãn chủ đạo khó đại diện cho truy vấn nhiều đối tượng, thuộc tính hoặc hành động.
+218|Strong1|Checkpoint BLIP được dùng cho truy xuất trên COCO, nên việc kiểm chứng khả năng tổng quát cần dữ liệu độc lập và kiểm tra trùng ảnh theo phân chia huấn luyện.
+219|Heading 2|Hướng phát triển
+220|Normal|Để hoàn thiện và mở rộng hệ thống, đề xuất các hướng sau:
+221|Strong1|Mở rộng đánh giá: Chạy đầy đủ bộ A, B, C và các phép so sánh N, EN/VI trên toàn bộ tập đánh giá thay vì chỉ 10 caption.
+222|Strong1|Nhãn đáng tin cậy hơn: Dùng nhãn đa đối tượng và gán mức độ liên quan thủ công để đánh giá các truy vấn có nhiều đối tượng, thuộc tính hoặc hành động.
+223|Strong1|Đo thời gian theo trạng thái cache: Tách riêng thời gian khi có và không có cache truy vấn và cache BLIP.
+224|Strong1|Tối ưu N: Khảo sát N lớn hơn để tăng khả năng giữ ảnh đích trong danh sách ứng viên, cân đối với chi phí chấm BLIP.
+225|Strong1|Đo chất lượng dịch: Đánh giá riêng ảnh hưởng của bản dịch EnViT5 đến thứ hạng so với câu tiếng Anh biên soạn sẵn.
+226|Strong1|Kiểm chứng độc lập: Dùng dữ liệu ngoài COCO để kiểm tra khả năng tổng quát.
+227|Heading 2|Kết luận
+228|Normal|Báo cáo đã trình bày quá trình xây dựng hệ thống tìm kiếm ảnh bằng ngôn ngữ tự nhiên trên MS COCO dựa trên CLIP, FAISS và BLIP-ITM. Kết quả cho thấy kiến trúc hai giai đoạn cho phép lấy ứng viên nhanh và xếp hạng lại bằng mô hình chính xác hơn; trọng số CLIP/BLIP thay đổi thứ tự của các ảnh ứng viên.
+229|Normal|Tuy nhiên, mức chênh lệch giữa các cấu hình cần được đối chiếu với khả năng giữ ảnh đích ở Top-20 và chi phí suy luận của BLIP. Do kích thước mẫu nhỏ, các kết quả hiện chỉ mang tính thăm dò. Dự án vẫn là nền tảng có thể tái tạo để tiếp tục đánh giá quy mô lớn hơn và phát triển thành công cụ tra cứu kho ảnh bằng ngôn ngữ tự nhiên.
+230|Heading 1|TÀI LIỆU THAM KHẢO
+231|Normal|[1] Radford, A. và cộng sự (2021). Learning Transferable Visual Models From Natural Language Supervision. ICML. https://proceedings.mlr.press/v139/radford21a.html
+232|Normal|[2] Meta AI. Faiss indexes. https://github.com/facebookresearch/faiss/wiki/Faiss-indexes
+233|Normal|[3] Li, J., Li, D., Xiong, C. và Hoi, S. (2022). BLIP: Bootstrapping Language-Image Pre-training for Unified Vision-Language Understanding and Generation. ICML. https://proceedings.mlr.press/v162/li22n.html
+234|Normal|[4] Lin, T.-Y. và cộng sự (2014). Microsoft COCO: Common Objects in Context. ECCV. https://arxiv.org/abs/1405.0312
+235|Normal|[5] VietAI. EnViT5 Translation. https://huggingface.co/VietAI/envit5-translation
+236|Normal|[6] Mã nguồn và dữ liệu dự án Project 1. README.md, config.py, data.py, indexing.py, search.py, translation.py, app.py, evaluate.py và outputs/metadata.csv.

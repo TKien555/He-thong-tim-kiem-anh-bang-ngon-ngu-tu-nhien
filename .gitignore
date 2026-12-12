@@ -1,0 +1,57 @@
+# Python environment
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+
+# Dataset
+data/
+dataset/
+datasets/
+coco/
+COCO/
+train2017/
+val2017/
+annotations/
+
+# AI models and weights
+models/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+
+# Embeddings and indexes
+embeddings/
+*.npy
+*.npz
+*.faiss
+
+# Cache
+.cache/
+cache/
+.ipynb_checkpoints/
+
+# Generated results
+outputs/
+logs/
+*.log
+
+# Sensitive information
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Compressed files
+*.zip
+*.rar
+*.tar
+*.gz

@@ -1,0 +1,61 @@
+vector_id,query_id,set,query_en,query_vi,lang,expected_label,notes
+0,A_sample_1,A,a dog running on the grass,,en,dog,Caption từ COCO
+1,A_sample_2,A,a cat sitting on a couch,,en,cat,Caption từ COCO
+2,A_sample_3,A,a pizza with cheese and pepperoni,,en,pizza,Caption từ COCO
+3,A_sample_4,A,a train traveling through a mountain,,en,train,Caption từ COCO
+4,A_sample_5,A,a school bus on a city street,,en,bus,Caption từ COCO
+5,A_sample_6,A,an airplane on the runway,,en,airplane,Caption từ COCO
+6,A_sample_7,A,a giraffe standing in the wild,,en,giraffe,Caption từ COCO
+7,A_sample_8,A,a bedroom with a large bed,,en,bed,Caption từ COCO
+8,A_sample_9,A,a laptop on a wooden desk,,en,laptop,Caption từ COCO
+9,A_sample_10,A,a bicycle parked near a building,,en,bicycle,Caption từ COCO
+10,B_dog_0,B,a dog,,en,dog,Chủ đề đơn giản
+11,B_dog_1,B,a puppy or dog playing,,en,dog,Chủ đề biến thể 1
+12,B_dog_2,B,canine in a photo,,en,dog,Chủ đề biến thể 2
+13,B_cat_0,B,a cat,,en,cat,Chủ đề đơn giản
+14,B_cat_1,B,a domestic cat or kitten,,en,cat,Chủ đề biến thể 1
+15,B_cat_2,B,feline animal,,en,cat,Chủ đề biến thể 2
+16,B_pizza_0,B,a pizza,,en,pizza,Chủ đề đơn giản
+17,B_pizza_1,B,a slice of pizza with toppings,,en,pizza,Chủ đề biến thể 1
+18,B_pizza_2,B,round pizza dish,,en,pizza,Chủ đề biến thể 2
+19,B_train_0,B,a train,,en,train,Chủ đề đơn giản
+20,B_train_1,B,a locomotive on tracks,,en,train,Chủ đề biến thể 1
+21,B_train_2,B,railway vehicle,,en,train,Chủ đề biến thể 2
+22,B_bus_0,B,a bus,,en,bus,Chủ đề đơn giản
+23,B_bus_1,B,a large public bus,,en,bus,Chủ đề biến thể 1
+24,B_bus_2,B,city transit bus,,en,bus,Chủ đề biến thể 2
+25,B_airplane_0,B,an airplane,,en,airplane,Chủ đề đơn giản
+26,B_airplane_1,B,a plane flying or at airport,,en,airplane,Chủ đề biến thể 1
+27,B_airplane_2,B,aircraft in photo,,en,airplane,Chủ đề biến thể 2
+28,B_giraffe_0,B,a giraffe,,en,giraffe,Chủ đề đơn giản
+29,B_giraffe_1,B,a tall giraffe animal,,en,giraffe,Chủ đề biến thể 1
+30,B_giraffe_2,B,giraffe with long neck,,en,giraffe,Chủ đề biến thể 2
+31,B_bed_0,B,a bed,,en,bed,Chủ đề đơn giản
+32,B_bed_1,B,a bedroom bed with pillows,,en,bed,Chủ đề biến thể 1
+33,B_bed_2,B,sleeping bed furniture,,en,bed,Chủ đề biến thể 2
+34,B_laptop_0,B,a laptop,,en,laptop,Chủ đề đơn giản
+35,B_laptop_1,B,a laptop computer on desk,,en,laptop,Chủ đề biến thể 1
+36,B_laptop_2,B,notebook computer,,en,laptop,Chủ đề biến thể 2
+37,B_bicycle_0,B,a bicycle,,en,bicycle,Chủ đề đơn giản
+38,B_bicycle_1,B,a bike or cycling,,en,bicycle,Chủ đề biến thể 1
+39,B_bicycle_2,B,two-wheeled bicycle,,en,bicycle,Chủ đề biến thể 2
+40,C_00_en,C,a man riding a horse on a beach,,en,other,Tự viết phức tạp
+41,C_00_vi,C,a man riding a horse on a beach,một người đang cưỡi ngựa trên bãi biển,vi,other,Tự viết phức tạp VI
+42,C_01_en,C,children playing with a dog in a park,,en,dog,Nhiều đối tượng
+43,C_01_vi,C,children playing with a dog in a park,trẻ em đang chơi với chó trong công viên,vi,dog,Nhiều đối tượng VI
+44,C_02_en,C,a cat sitting on top of a laptop,,en,cat,Quan hệ không gian
+45,C_02_vi,C,a cat sitting on top of a laptop,một con mèo ngồi trên laptop,vi,cat,Quan hệ không gian VI
+46,C_03_en,C,two dogs running in a field,,en,dog,Đếm số lượng
+47,C_03_vi,C,two dogs running in a field,hai con chó đang chạy trên cánh đồng,vi,dog,Đếm số lượng VI
+48,C_04_en,C,an airplane flying over the ocean,,en,airplane,Hành động cụ thể
+49,C_04_vi,C,an airplane flying over the ocean,một chiếc máy bay bay qua đại dương,vi,airplane,Hành động cụ thể VI
+50,C_05_en,C,a pizza with pepperoni on a wooden table,,en,pizza,Mô tả chi tiết
+51,C_05_vi,C,a pizza with pepperoni on a wooden table,một chiếc pizza pepperoni trên bàn gỗ,vi,pizza,Mô tả chi tiết VI
+52,C_06_en,C,a giraffe and zebra in the same frame,,en,giraffe,Nhiều loài động vật
+53,C_06_vi,C,a giraffe and zebra in the same frame,một con hươu cao cổ và ngựa vằn cùng khung hình,vi,giraffe,Nhiều loài VI
+54,C_07_en,C,a yellow school bus on a city street,,en,bus,Màu sắc + địa điểm
+55,C_07_vi,C,a yellow school bus on a city street,một chiếc xe bus màu vàng trên phố,vi,bus,Màu sắc VI
+56,C_08_en,C,a person sleeping on a bed with white sheets,,en,bed,Chi tiết màu sắc
+57,C_08_vi,C,a person sleeping on a bed with white sheets,một người đang ngủ trên giường ga trắng,vi,bed,Chi tiết màu sắc VI
+58,C_09_en,C,a laptop open next to a coffee cup,,en,laptop,Hai vật thể cùng frame
+59,C_09_vi,C,a laptop open next to a coffee cup,một chiếc laptop mở cạnh tách cà phê,vi,laptop,Hai vật thể VI

@@ -1,0 +1,75 @@
+0|normal|
+1|normal|
+2|Heading 1|CHƯƠNG 6. THỰC NGHIỆM ĐÁNH GIÁ ĐỊNH LƯỢNG VÀ PHÂN TÍCH CHUYÊN SÂU
+3|Heading 2|6.1. Thiết lập môi trường phần cứng và giao thức kiểm thử hai lớp
+4|normal|Toàn bộ 5 chuỗi thực nghiệm định lượng trong chương này được chạy hoàn toàn tự động bằng evaluation/run_experiments.py --candidate-k 25 --blip-batch-size 10 trên môi trường CPU Windows (tổng thời gian chạy trọn bộ 5 thí nghiệm là 377,96 giây, đã lưu vết đầy đủ trong reports/metrics_summary.json và reports/detailed_query_traces.json). Để vừa đáp ứng chuẩn kiểm định của Project 1 vừa đạt độ tin cậy thống kê cao, nhóm thiết kế 2 lớp bộ kiểm thử độc lập:
+5|normal|Lớp 1 — Bộ kiểm thử chuẩn Project 1 (test_queries.json — 80 truy vấn cốt lõi): Gồm 20 truy vấn Chủ đề tiếng Anh (T01–T20), 20 truy vấn Chủ đề tiếng Việt tương ứng (T01_VI–T20_VI kèm ca khó thực tế như T27_VI), 40 truy vấn Instance Caption (mỗi câu là caption gốc của đúng 1 ảnh đích duy nhất trong 2.007 ảnh — cực kỳ khắt khe) và 20 truy vấn Hard-Negative giàu thuộc tính nằm trong các cặp chủ đề cận kề (car–truck, cat–dog, giraffe–zebra,...). Toàn bộ Exp 1–4 chạy chế độ Visual-Only (caption_weight = 0) để đối chiếu công bằng tuyệt đối với cấu hình CLIP nền tảng (N=10, Min-Max, FP32, FlatIP).
+6|normal|Lớp 2 — Bộ kiểm thử mở rộng quy mô lớn (test_queries_v2.json — 220 truy vấn kèm Bootstrap 95% CI): Gồm 40 Topic EN, 40 Topic VI, 100 Instance Caption, 40 Hard-Negative và 40 Multi-Relevant Attribute (truy vấn nhiều đáp án đúng theo thuộc tính), được dùng trong Exp 5D để kiểm chứng sức mạnh thực tế của Multi-Vector CLIP Hybrid (với chỉ mục caption đã loại trừ 100% toàn bộ 278 câu test).
+7|Heading 2|6.2. Thí nghiệm 1 — So sánh 5 cấu hình trọng số CLIP / BLIP-ITM và Đối chiếu Trước – Sau tối ưu
+8|normal|Thí nghiệm 1 quét toàn bộ 5 cấu hình trọng số từ CLIP-only (1,00 / 0,00) đến BLIP-dominant (0,20 / 0,80) trên cả tập Topic-20 và Instance-40 (sử dụng Adaptive N = 25–40, Prompt T5, BLIP-ITM Selective INT8 và hợp nhất Calibrated Z-score + RRF). Bảng 6.1 và Bảng 6.2 trình bày đầy đủ số liệu thực đo gồm cả phân vị độ trễ P50 / P95 và khoảng tin cậy 95% CI.
+9|normal|
+10|normal|Bảng 6.1. Kết quả Thí nghiệm 1 trên 40 truy vấn Instance Caption (CLIP 512-d + Adaptive N=25–40 + BLIP-ITM INT8 & Calibrated RRF).
+11|normal|
+12|normal|Bảng 6.2. Kết quả Thí nghiệm 1 trên 20 truy vấn mức Chủ đề tiếng Anh (Topic-Level Retrieval, 20 chủ đề).
+13|normal|
+14|normal|Hình 6.1. So sánh hiệu năng 5 cấu hình trọng số CLIP / BLIP-ITM trên Instance Caption (trái) và Topic-Level (phải).
+15|normal|Phân tích kết quả Thí nghiệm 1:
+16|normal|1. Giá trị vượt trội của Tầng 2 BLIP-ITM trên truy vấn chi tiết (Instance-40): Khi chỉ dùng CLIP-only (1,00/0,00), thời gian tìm kiếm siêu nhanh (49,4 ms, P95 = 67,2 ms) nhưng chỉ đạt 30,0% Recall@1, 62,5% Recall@5 và 0,4411 MRR. Ngay khi kết hợp BLIP-ITM Reranking, cả ba chỉ số tăng mạnh đơn điệu theo trọng số BLIP: ở cấu hình mặc định 0,35 / 0,65, Recall@1 tăng +22,5 điểm % (52,5%), Recall@5 tăng +22,5 điểm % (85,0%) và MRR tăng +0,2251 (0,6662); ở 0,20 / 0,80, MRR đạt đỉnh 0,6792 (khoảng tin cậy 95% CI: [0,5624–0,7896], hoàn toàn vượt ra ngoài phân phối CLIP-only [0,3208–0,5692]).
+17|normal|2. Mức Chủ đề (Topic-20) đạt bão hòa hoàn hảo: Ngay ở Tầng 1 CLIP-only đã đạt 100,0% R@1 / 99,0% P@5, và chỉ cần bật BLIP-ITM ở bất kỳ tỷ lệ nào (0,70/0,30 đến 0,20/0,80) đều đạt tuyệt đối 100,0% Recall@1, 100,0% Precision@5 và MRR = 1,000.
+18|normal|3. Tại sao chọn 0,35 / 0,65 làm cấu hình mặc định? Cấu hình 0,35 / 0,65 cân bằng tối ưu giữa sức mạnh chi tiết của BLIP-ITM (85,0% R@5, 52,5% R@1) và độ ổn định tổng thể của CLIP (giữ tín hiệu tương đồng toàn cục khi ảnh có bối cảnh phức tạp), đồng thời chỉ mất ~9,3 giây trên CPU cho cả tập 25–40 ứng viên nhờ Selective INT8.
+19|Heading 3|Đối chiếu trực tiếp 1-chọi-1: CLIP Baseline vs CLIP Tối ưu (Trên cùng backbone CLIP 512-d)
+20|normal|Để định lượng chính xác đóng góp của các cải tiến kiến trúc (Adaptive N, Prompt T5, Selective INT8, Calibrated Z-score + RRF, VI Domain Glossary, HNSW) trong khi giữ nguyên 100% backbone clip-ViT-B-32, Bảng 6.3 và Hình 6.2 đối chiếu trực tiếp toàn bộ 15 chỉ số trên cùng bộ truy vấn giữa phiên bản nền tảng (N=10, Min-Max, FP32, FlatIP) và phiên bản CLIP tối ưu hiện tại.
+21|normal|Bảng 6.3. Đối chiếu đầy đủ 15 chỉ số trên cùng backbone CLIP ViT-B/32: Trước tối ưu (Baseline) vs Sau tối ưu.
+22|normal|
+23|normal|
+24|normal|Hình 6.2. Biểu đồ đối chiếu hiệu quả tối ưu hóa trực tiếp trên hệ thống CLIP + FAISS + BLIP-ITM (Trước vs Sau).
+25|normal|Điểm nhấn ấn tượng nhất từ Bảng 6.3 là trần truy hồi Candidate Hit@N tăng vọt +22,5 điểm % trên Instance (72,5% → 95,0%) và +25,0 điểm % trên Hard-Negative (70,0% → 95,0%) — nghĩa là 82% các ca từng bị rớt khỏi Top-10 ở phiên bản Baseline nay đã được đưa vào vùng phủ của BLIP-ITM. Kết quả là Instance Recall@5 tăng +15,0 điểm % (70,0% → 85,0%), Hard-Negative Recall@1 tăng +10,0 điểm % (60,0% → 70,0%), Hard-Negative Recall@5 tăng +25,0 điểm % (65,0% → 90,0%) và Tiếng Việt + BLIP-ITM tăng +5,0 điểm % Recall@1 (90,0% → 95,0%). (Riêng ở cấu hình cực đoan 0,20/0,80 trên Instance-40, mở rộng từ 10 lên 25–40 ứng viên kéo thêm một số ảnh cạnh tranh rất sát mô tả vào Top-1 làm R@1 dịch chuyển nhẹ từ 60% → 52,5%, nhưng đổi lại kéo Recall@5 tăng mạnh +12,5% lên 85,0% và nâng tổng MRR từ 0,6562 lên 0,6792 — tức chất lượng xếp hạng toàn cục tăng rõ rệt.)
+26|Heading 2|6.3. Thí nghiệm 2 — Ảnh hưởng của 5 Prompt Templates (T1–T5) lên CLIP
+27|normal|Thí nghiệm 2 kiểm chứng ảnh hưởng của cách viết prompt lên truy xuất Tầng 1 CLIP (N=25) qua 5 mẫu từ đơn giản đến tổ hợp thích ứng trên cả 20 truy vấn Topic và 40 truy vấn Instance Caption.
+28|normal|
+29|normal|Bảng 6.4. Kết quả so sánh đầy đủ 5 Prompt Templates (T1–T5) trên CLIP ViT-B/32 (20 Topic & 40 Instance).
+30|normal|
+31|normal|Hình 6.3. So sánh trực quan 5 Prompt Templates (T1–T5) trên tập Topic (trái) và Instance Caption (phải).
+32|normal|Ba rút ra thực tiễn từ Thí nghiệm 2:
+33|normal|• Trên truy vấn chủ đề ngắn (Topic-20), cả 5 mẫu đều đạt 100,0% R@1 và 1,000 MRR, nhưng T4 (Prompt Ensemble) và T5 (Adaptive T2+T4) đạt độ tinh khiết Top-5 cao nhất (99,0% P@5, chỉ 1/100 ảnh ngoài nhãn) nhờ trung bình hóa nhiều ngữ cảnh.
+34|normal|• Trên câu mô tả chi tiết (Instance-40), T2 ('a photo of {query}') vượt trội rõ rệt với Recall@1 = 32,5%, MRR = 0,4556, Candidate Hit = 87,5% (cao hơn T1 Raw +2,5% ở cả R@1 lẫn Candidate Hit chỉ với 28,2 ms). T4 và T5 cùng giữ vững Candidate Hit 87,5%, trong khi T3 Descriptive quá rườm rà làm loãng các từ khóa chính (R@5 giảm xuống 57,5%).
+35|normal|• Kết luận: Khung câu ngắn gọn đúng phân phối ảnh chụp (T2) và tổ hợp cân bằng (T5) là lựa chọn tối ưu cho CLIP, tránh các câu tiền tố trang trí quá dài.
+36|Heading 2|6.4. Thí nghiệm 3 — Đánh giá Tiếng Việt vs Tiếng Anh (6 chiến lược ngôn ngữ)
+37|normal|Thí nghiệm 3 đánh giá 6 chiến lược xử lý ngôn ngữ khác nhau trên 20 truy vấn song ngữ Việt–Anh (tương ứng 20 chủ đề) để chứng minh vai trò của Multilingual CLIP (512-d) và Từ điển chuẩn hóa miền VI_DOMAIN_GLOSSARY.
+38|normal|
+39|normal|Bảng 6.5. So sánh 6 chiến lược ngôn ngữ Tiếng Việt vs Tiếng Anh trên 20 truy vấn (kèm 95% CI và độ trễ trung bình).
+40|normal|
+41|normal|Hình 6.4. Hiệu năng 6 chiến lược ngôn ngữ Tiếng Việt vs Tiếng Anh (Multilingual CLIP + Từ điển miền Glossary + BLIP-ITM INT8).
+42|normal|
+43|normal|
+44|normal|Nhận định chuyên sâu về xử lý Tiếng Việt:
+45|normal|• Baseline VI Raw → English CLIP thất bại nặng (15,0% R@1, 12,0% P@5, MRR 0,2308), khẳng định sự cần thiết tuyệt đối của nhánh đa ngôn ngữ.
+46|normal|• Nhánh Multilingual CLIP (clip-ViT-B-32-multilingual-v1) đưa Recall@1 nhảy vọt +80,0 điểm % lên 95,0% (90,0% P@5, 75,5 ms) mà không cần dịch trung gian.
+47|normal|• Sức mạnh của Từ điển miền VI_DOMAIN_GLOSSARY: Khi kết hợp hậu kiểm từ điển miền với dịch tự động, luồng VI → Glossary Translate EN + CLIP đạt tuyệt đối 100,0% Recall@1, 100,0% Recall@5, 95,0% Precision@5 (+5% so với chưa có glossary) và MRR = 1,000 chỉ trong 36,5 ms! Đồng thời luồng hai tầng Multilingual CLIP + BLIP-ITM INT8 (Glossary) tăng từ 90,0% R@1 / 91,0% P@5 (trước tối ưu) lên 95,0% R@1 / 100,0% R@5 / 94,0% P@5 (MRR 0,9750), rút ngắn khoảng cách với tiếng Anh bản địa (100%/100%) xuống chỉ còn vài điểm phần trăm.
+48|Heading 2|6.5. Thí nghiệm 4 — Hard-Negative Reranking & Phân tích dịch chuyển thứ hạng
+49|normal|Bộ 20 truy vấn Hard-Negative (H01–H20) được thiết kế gồm các mô tả giàu chi tiết về hành động, màu sắc, số lượng và bối cảnh nằm trong các cặp chủ đề cực dễ nhầm trong không gian CLIP (car–truck, cat–dog, giraffe–zebra, bicycle–motorcycle, bus–train). Ngoài các chỉ số chính, hệ thống đo thêm Confuser Rate@5 — tỷ lệ ảnh thuộc đúng lớp đối thủ dễ nhầm lọt vào Top-5.
+50|normal|
+51|normal|Bảng 6.6. Kết quả Thí nghiệm 4 — Hard-Negative Reranking trên 20 truy vấn giàu thuộc tính dễ gây nhầm lẫn.
+52|normal|
+53|normal|Hình 6.5. Hard-Negative Reranking (trái: R@1 nhảy từ 25% → 70%, R@5 từ 60% → 90%) và phân rã độ trễ CPU Selective INT8 (phải).
+54|normal|
+55|normal|Hình 6.6. Phân bố dịch chuyển thứ hạng ảnh đích trước (CLIP-only) và sau (CLIP + BLIP-ITM INT8 & Calibrated RRF) trên Instance-40 và Hard-Negative-20.
+56|normal|• Trên Hard-Negative-20, toàn bộ 5/5 truy vấn bị CLIP xếp sâu ở hạng #11–40 đã được BLIP-ITM cứu sạch lên Top-5/Top-10 (5 → 0)! Số ca đạt Hạng #1 tăng từ 5 → 13 (và lên 14/20 = 70,0% ở cấu hình 0,20/0,80), MRR tăng từ 0,43510,7872 (+0,3521) và Confuser Rate@5 giảm xuống còn 6,0% (giảm 1/3 so với 9,0% của Baseline).
+57|Heading 2|6.6. Thí nghiệm 5 — Kiểm chứng Ablation (Fusion, FAISS HNSW, INT8) & Bộ mở rộng 220 truy vấn
+58|Heading 3|5A. Fusion Ablation: Chuẩn hóa Min-Max vs Calibrated Z-score + RRF
+59|normal|Để chứng minh công thức hợp nhất mới thực sự tốt hơn chuẩn hóa Min-Max truyền thống (giữ nguyên hoàn toàn cùng tập ứng viên và cùng điểm số CLIP/BLIP-ITM), Bảng 6.7 đối chiếu trọn bộ 8 tổ hợp thực nghiệm.
+60|normal|
+61|normal|Bảng 6.7. Kết quả Fusion Ablation (Exp 5A) — Calibrated Z-score + RRF vượt hoặc bằng Min-Max trên 100% các cấu hình đo được.
+62|normal|Kết quả Exp 5A khẳng định thuyết phục: trên cùng điểm số đầu vào, Calibrated Z-score + RRF chiến thắng toàn diện Min-Max ở mọi tổ hợp nhạy cảm — nâng Instance 0,35/0,65 R@1 +2,5% (50,0% → 52,5%, MRR +0,0142), Instance 0,20/0,80 R@1 +2,5% (MRR +0,0172), và đặc biệt nâng Hard-Negative 0,20/0,80 R@1 thêm +5,0% (65,0% → 70,0%) và MRR thêm +0,0330 (0,7542 → 0,7872).
+63|Heading 3|5B. Đánh giá hiệu năng hệ thống: FAISS IndexFlatIP vs IndexHNSWFlat & Selective INT8
+64|normal|
+65|normal|Hình 6.7. Hiệu năng hệ thống thực đo: (a) FAISS FlatIP vs HNSW (nhanh hơn 5,54×, Top-5 overlap 100%); (b) Selective INT8 BLIP-ITM (nhanh hơn 2,17×); (c) dung lượng RAM & Đĩa.
+66|normal|• FAISS IndexFlatIP vs IndexHNSWFlat (60 truy vấn × 5 lượt lặp, CLIP 512-d): Độ trễ tìm kiếm vector giảm từ 0.0576 ms xuống 0.0104 ms (nhanh gấp 5,54 lần) trong khi độ trùng khớp kết quả chính xác Top-5 đạt tuyệt đối 100,0% và Top-25 đạt 99,0%, chỉ đánh đổi +0,49 MB RAM (3,92 MB → 4,41 MB).
+67|normal|• Selective Dynamic INT8 cho BLIP-ITM: Giảm thời gian chấm 10 ảnh trên CPU từ 5.727,3 ms xuống 2.643,1 ms (tăng tốc 2,17×) với tương quan thứ hạng Spearman r = 0,9510, cho phép mở rộng Candidate N lên 25–40 ở khung thời gian thực tế.
+68|Heading 3|5C/5D. Bộ benchmark mở rộng 220 truy vấn (Visual-Only vs Multi-Vector CLIP Hybrid, 95% CI)
+69|normal|
+70|normal|Bảng 6.8. Benchmark mở rộng 220 truy vấn (Tầng 1 CLIP HNSW, Visual-Only vs Multi-Vector loại trừ 100% 278 câu test, Bootstrap 95% CI).
+71|normal|
+72|normal|Hình 6.8. Tổng hợp kết quả Ablation: (a) Fusion Ablation Min-Max vs Calibrated RRF; (b) Benchmark 220 truy vấn Visual-Only vs Multi-Vector CLIP kèm thanh sai số 95% CI.
+73|normal|Bảng 6.8 và Hình 6.8(b) cho thấy hiệu quả vượt bậc của Multi-Vector CLIP Hybrid (Zero Data Leakage) ngay ở Tầng 1 với chi phí thời gian gần như bằng 0 (~38–44 ms): trên 100 câu mô tả ảnh đích (instance_100), Recall@1 tăng +10,0 điểm % (36,0% → 46,0%), Recall@5 tăng +10,0 điểm % (62,0% → 72,0%) và MRR tăng +0,0888 (0,4905 → 0,5793); trên hard_negative_40, Recall@5 tăng  và Candidate Hit đạt 97,5%; trên multi_relevant_40, Recall@1 lên 87,5%, Recall@5 giữ vững 100,0%, Precision@5 tăng mạnh từ  và MRR đạt 0,9375.
+74|normal|
